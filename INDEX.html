@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة محمود - معهد MCI Academy (فرقة أولى)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .certificate-border {
+            border: 8px double #d97706;
+            background-image: radial-gradient(circle at top right, rgba(251, 191, 36, 0.08), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 40%);
+        }
+        .ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-card, #certificate-card * { visibility: visible; }
+            #certificate-card {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 6px double #d97706 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Disclaimer Top Banner -->
+    <div class="bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2 text-center text-xs sm:text-sm font-bold flex items-center justify-center gap-2 no-print">
+        <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0"></i>
+        <span>تنويه: هذه المنصة من مجهود طالب شخصي لمساعدة الزملاء، وهي غير تابعة رسمياً لمعهد MCI Academy.</span>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-200/80 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <button onclick="goHome()" class="flex items-center gap-3 text-right group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-indigo-900 to-navy-900 text-amber-400 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">MCI Academy <span class="text-indigo-700">- فرقة أولى</span></h1>
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-500">منصة محمود للمراجعة النهائية</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="countdown-badge" class="hidden sm:flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-full text-xs font-bold">
+                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                    <span id="countdown-text">الامتحانات تبدأ 2/1</span>
+                </div>
+                <button onclick="openResultsModal()" class="flex items-center gap-1.5 bg-indigo-900 hover:bg-indigo-800 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span>سجل نتائجي</span>
+                </button>
+            </div>
+        </div>
+        <div class="sm:hidden bg-amber-50 border-t border-amber-100 px-4 py-1 text-center text-[11px] font-bold text-amber-800 flex items-center justify-center gap-1.5">
+            <i data-lucide="clock" class="w-3 h-3"></i>
+            <span id="countdown-text-mobile">الامتحانات تبدأ 2/1</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="fade-in space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+                <div class="absolute -left-16 -top-16 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -right-10 -bottom-20 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-amber-300">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>إعداد: محمود — بالتوفيق لكل زمايلنا في الفرقة الأولى</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black leading-snug">
+                        منصة المراجعة النهائية — لغة أجنبية 1 متاحة الآن بالكامل!
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        تم إضافة منهج <strong>اللغة الأجنبية 1 (English 101)</strong> كاملاً (وحدة الاتصال + الاتصال الشفهي والكتابي) بالشرح التفاعلي عربي وإنجليزي، وجدول الكلمات المفتاحية، وبنك الـ 57 سؤالاً كاملاً. باقي المواد سيتم إضافتها قريباً بإذن الله.
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="bg-white/10 border border-white/10 rounded-2xl p-3 text-center">
+                            <div class="text-xl sm:text-2xl font-black text-emerald-400">مادة متاحة</div>
+                            <div class="text-xs text-slate-300 font-semibold">English 101 كامل</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/10 rounded-2xl p-3 text-center">
+                            <div class="text-xl sm:text-2xl font-black text-amber-400">9 دروس</div>
+                            <div class="text-xs text-slate-300 font-semibold">شرح خطوة بخطوة</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/10 rounded-2xl p-3 text-center">
+                            <div class="text-xl sm:text-2xl font-black text-sky-400">57 سؤال</div>
+                            <div class="text-xs text-slate-300 font-semibold">اختياري، ترجمة، صح/غلط، مقالي</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/10 rounded-2xl p-3 text-center">
+                            <div class="text-xl sm:text-2xl font-black text-rose-300">شهادة وتقدير</div>
+                            <div class="text-xs text-slate-300 font-semibold">ومراجعة للأخطاء</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects Section -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="book-open-check" class="w-6 h-6 text-indigo-700"></i>
+                        <span>المواد الدراسية (الفرقة الأولى)</span>
+                    </h3>
+                    <span id="overall-progress-label" class="text-xs sm:text-sm font-bold text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
+                        المتاح حالياً: 1 / 6 مواد
+                    </span>
+                </div>
+
+                <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBJECT VIEW (English 101) -->
+        <section id="view-subject" class="hidden fade-in space-y-6">
+            <!-- Header & Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <button onclick="goHome()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="العودة للرئيسية">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <div class="text-xs font-bold text-indigo-600">الفرقة الأولى — English 101</div>
+                        <h2 id="subject-title" class="text-xl sm:text-2xl font-black text-slate-900">لغة أجنبية 1</h2>
+                    </div>
+                </div>
+
+                <!-- 4 Tabs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-xl w-full lg:w-auto">
+                    <button id="tab-btn-study" onclick="switchTab('study')" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>الشرح</span>
+                    </button>
+                    <button id="tab-btn-keywords" onclick="switchTab('keywords')" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                        <span>الكلمات المفتاحية</span>
+                    </button>
+                    <button id="tab-btn-exam" onclick="switchTab('exam')" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                        <span>الامتحان (57)</span>
+                    </button>
+                    <button id="tab-btn-result" onclick="switchTab('result')" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>الشهادة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: STEP-BY-STEP STUDY -->
+            <div id="tab-study" class="space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+                    <!-- Unit pill & Progress -->
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                            <div class="flex items-center gap-2">
+                                <span id="study-unit-badge" class="text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">الوحدة 1: الاتصال</span>
+                                <span id="study-step-badge" class="text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">الدرس 1 من 9</span>
+                            </div>
+                            <span id="study-progress-pct" class="text-slate-500">11%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="study-progress-bar" class="h-full bg-gradient-to-l from-indigo-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 11%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lesson Content -->
+                    <div id="study-content-box" class="space-y-4 fade-in">
+                        <h3 id="study-title" class="text-xl sm:text-2xl font-black text-slate-900"></h3>
+                        <div id="study-body" class="text-slate-700 text-sm sm:text-base leading-8 bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-6 space-y-3"></div>
+
+                        <!-- Simplified Analogy Box -->
+                        <div id="study-simple-box" class="hidden fade-in bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-6 space-y-2">
+                            <div class="flex items-center gap-2 text-amber-800 font-extrabold text-sm sm:text-base">
+                                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600"></i>
+                                <span>الشرح المبسط بالبلدي (مثال من حياتنا):</span>
+                            </div>
+                            <p id="study-simple-text" class="text-amber-950 text-sm sm:text-base leading-7 font-medium"></p>
+                        </div>
+                    </div>
+
+                    <!-- Comprehension Check Prompt -->
+                    <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 space-y-4">
+                        <p class="text-center text-base sm:text-lg font-extrabold text-indigo-950">
+                            هل فهمت هذه النقطة جيداً؟
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                            <button onclick="handleUnderstood()" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 active:scale-95">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                <span id="understood-btn-text">نعم، فهمت! انتقل للخطوة التالية</span>
+                            </button>
+                            <button onclick="showSimpleExplanation()" class="flex-1 sm:flex-none bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 active:scale-95">
+                                <i data-lucide="help-circle" class="w-5 h-5"></i>
+                                <span>لا، اشرحلي بطريقة أبسط</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step Navigation -->
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <button id="prev-step-btn" onclick="prevStudyStep()" class="text-sm font-bold text-slate-600 hover:text-indigo-700 flex items-center gap-1 disabled:opacity-40">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            <span>الخطوة السابقة</span>
+                        </button>
+                        <button onclick="switchTab('keywords')" class="text-sm font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1">
+                            <span>جدول الكلمات المفتاحية</span>
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: KEYWORDS CHEAT SHEET -->
+            <div id="tab-keywords" class="hidden space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+                                <i data-lucide="key-round" class="w-6 h-6 text-amber-500"></i>
+                                <span>جدول الكلمات المفتاحية للامتحان (Cheat Sheet)</span>
+                            </h3>
+                            <p class="text-sm text-slate-500 font-semibold mt-1">أول ما تشوف الكلمة المفتاحية في السؤال اعرف الإجابة الصح فوراً!</p>
+                        </div>
+                        <button onclick="switchTab('exam')" class="bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                            <span>جرّب تحل الامتحان دلوقتي</span>
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs sm:text-sm">
+                                    <th class="p-3.5 font-extrabold">الكلمة المفتاحية في السؤال (English)</th>
+                                    <th class="p-3.5 font-extrabold">المعنى / الدلالة بالعربي</th>
+                                    <th class="p-3.5 font-extrabold">الإجابة المباشرة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keywords-table-body" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CUSTOMIZABLE EXAM -->
+            <div id="tab-exam" class="hidden space-y-5">
+                <!-- Exam Setup Screen -->
+                <div id="exam-setup" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+                    <div class="text-center space-y-1">
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900">بنك الأسئلة الكامل — English 101</h3>
+                        <p class="text-sm text-slate-500 font-semibold">اختر نوع الأسئلة ونظام التصحيح المناسب لك قبل البدء</p>
+                    </div>
+
+                    <!-- Question Type Selection -->
+                    <div class="space-y-3">
+                        <label class="block text-sm font-extrabold text-slate-800">1. اختر نوع الأسئلة:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="qtype-options">
+                            <button type="button" onclick="selectQType('all')" data-qtype="all" class="qtype-btn p-3 rounded-2xl border-2 text-center font-bold text-xs sm:text-sm transition">
+                                <div class="text-lg mb-1">🎯</div>
+                                <div>الكل معاً (57)</div>
+                            </button>
+                            <button type="button" onclick="selectQType('mcq')" data-qtype="mcq" class="qtype-btn p-3 rounded-2xl border-2 text-center font-bold text-xs sm:text-sm transition">
+                                <div class="text-lg mb-1">📝</div>
+                                <div>اختياري Part A (24)</div>
+                            </button>
+                            <button type="button" onclick="selectQType('translation')" data-qtype="translation" class="qtype-btn p-3 rounded-2xl border-2 text-center font-bold text-xs sm:text-sm transition">
+                                <div class="text-lg mb-1">🌐</div>
+                                <div>ترجمة Part B (7)</div>
+                            </button>
+                            <button type="button" onclick="selectQType('tf')" data-qtype="tf" class="qtype-btn p-3 rounded-2xl border-2 text-center font-bold text-xs sm:text-sm transition">
+                                <div class="text-lg mb-1">✅</div>
+                                <div>صح وغلط Part C (23)</div>
+                            </button>
+                            <button type="button" onclick="selectQType('essay')" data-qtype="essay" class="qtype-btn p-3 rounded-2xl border-2 text-center font-bold text-xs sm:text-sm transition col-span-2 sm:col-span-1">
+                                <div class="text-lg mb-1">✍️</div>
+                                <div>مقالي (3)</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Correction Mode Selection -->
+                    <div class="space-y-3">
+                        <label class="block text-sm font-extrabold text-slate-800">2. اختر نظام التصحيح:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="cmode-options">
+                            <button type="button" onclick="selectCMode('instant')" data-cmode="instant" class="cmode-btn p-4 rounded-2xl border-2 text-right transition flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="zap" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold text-sm text-slate-900">تصحيح فوري</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">بمجرد اختيار الإجابة تتصحح فوراً وتتقفل مع الشرح والكلمة المفتاحية.</div>
+                                </div>
+                            </button>
+                            <button type="button" onclick="selectCMode('end')" data-cmode="end" class="cmode-btn p-4 rounded-2xl border-2 text-right transition flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="list-checks" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold text-sm text-slate-900">تصحيح في النهاية</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">غيّر إجاباتك بحرية واعرف نتيجتك بعد تسليم الامتحان بالكامل.</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="startExam('normal')" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-black py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-base active:scale-[0.99]">
+                        <i data-lucide="play" class="w-5 h-5"></i>
+                        <span>ابدأ الامتحان الآن</span>
+                    </button>
+                </div>
+
+                <!-- Active Exam Container -->
+                <div id="exam-active" class="hidden space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm sticky top-[76px] z-30">
+                        <div class="flex items-center gap-2">
+                            <span id="exam-mode-pill" class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">تصحيح فوري</span>
+                            <span id="exam-progress-pill" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">تم حل 0 / 57</span>
+                        </div>
+                        <button onclick="cancelExam()" class="text-xs font-bold text-rose-600 hover:underline">إلغاء والعودة للإعدادات</button>
+                    </div>
+
+                    <div id="questions-container" class="space-y-4"></div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center space-y-3 shadow-sm">
+                        <p class="text-sm font-bold text-slate-600">تأكد من إجابة جميع الأسئلة قبل إنهاء الامتحان وإصدار الشهادة</p>
+                        <button onclick="submitExam()" class="w-full sm:w-auto min-w-[260px] bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                            <span>إنهاء الامتحان وعرض الشهادة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: RESULTS, CERTIFICATE & WRONG-ANSWER REVIEW -->
+            <div id="tab-result" class="hidden space-y-6">
+                <div id="no-result-state" class="bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-800">لا توجد نتيجة محفوظة لهذه المادة بعد</h3>
+                    <p class="text-sm text-slate-500">ادخل على تبويب "الامتحان" واختبر نفسك لتصدر شهادتك فوراً!</p>
+                    <button onclick="switchTab('exam')" class="bg-indigo-900 hover:bg-indigo-800 text-white font-bold px-6 py-3 rounded-xl transition">ابدأ الامتحان الآن</button>
+                </div>
+
+                <div id="result-content" class="hidden space-y-6">
+                    <!-- Editable Name Bar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <label for="cert-student-name-input" class="text-sm font-bold text-slate-700 whitespace-nowrap">اكتب اسمك على الشهادة:</label>
+                            <input id="cert-student-name-input" type="text" oninput="updateCertificateName(this.value)" placeholder="مثال: محمود أحمد" class="flex-1 sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <button onclick="window.print()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>طباعة / حفظ الشهادة PDF</span>
+                        </button>
+                    </div>
+
+                    <!-- Printable Certificate -->
+                    <div id="certificate-card" class="certificate-border bg-white rounded-3xl p-6 sm:p-10 text-center shadow-xl space-y-5 relative overflow-hidden">
+                        <div class="flex justify-center">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 text-amber-400 flex items-center justify-center shadow-md">
+                                <i data-lucide="award" class="w-9 h-9"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-xs sm:text-sm font-extrabold text-amber-700 tracking-wide">شهادة إتمام اختبار المراجعة النهائية</div>
+                            <h3 class="text-2xl sm:text-3xl font-black text-slate-900">معهد MCI Academy — الفرقة الأولى</h3>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 font-semibold">تشهد منصة محمود للمراجعة الشاملة بأن الطالب / الطالبة:</p>
+                        <div id="cert-display-name" class="text-2xl sm:text-4xl font-black text-indigo-900 border-b-2 border-dashed border-amber-400 inline-block px-6 pb-2">
+                            طالب MCI Academy
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-700 font-bold">
+                            قد أتم اختبار مادة <span id="cert-subject-name" class="text-indigo-800 font-black">لغة أجنبية 1 (English 101)</span>
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                                <div class="text-xs text-slate-500 font-bold">الدرجة</div>
+                                <div id="cert-score" class="text-lg sm:text-2xl font-black text-slate-900">0 / 0</div>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                                <div class="text-xs text-emerald-700 font-bold">النسبة المئوية</div>
+                                <div id="cert-percent" class="text-lg sm:text-2xl font-black text-emerald-700">0%</div>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                                <div class="text-xs text-amber-700 font-bold">التقدير</div>
+                                <div id="cert-grade" class="text-base sm:text-xl font-black text-amber-800">-</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] sm:text-xs font-bold text-slate-500 pt-4 border-t border-slate-200">
+                            <span>مجهود طالب شخصي — غير تابعة رسمياً للمعهد</span>
+                            <span id="cert-date">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 no-print">
+                        <button id="btn-retake-wrong" onclick="startExam('wrong')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>إعادة الأسئلة الغلط فقط</span>
+                        </button>
+                        <button onclick="switchTab('exam'); document.getElementById('exam-setup').classList.remove('hidden'); document.getElementById('exam-active').classList.add('hidden');" class="bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3.5 px-4 rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span>إعادة الامتحان بالكامل</span>
+                        </button>
+                        <button onclick="goHome()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold py-3.5 px-4 rounded-2xl transition flex items-center justify-center gap-2">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            <span>العودة لقائمة المواد</span>
+                        </button>
+                    </div>
+
+                    <!-- Wrong Answer Review Section -->
+                    <div id="wrong-review-section" class="space-y-4 no-print">
+                        <h4 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+                            <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600"></i>
+                            <span>مراجعة الأسئلة الغلط (ليه الإجابة دي هي الصح؟)</span>
+                        </h4>
+                        <div id="wrong-review-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Coming Soon Toast/Modal -->
+    <div id="coming-soon-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl fade-in">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                <i data-lucide="clock" class="w-8 h-8"></i>
+            </div>
+            <h3 id="cs-title" class="text-xl font-black text-slate-900">قريباً بإذن الله</h3>
+            <p class="text-sm text-slate-600 font-semibold leading-relaxed">
+                سيتم إضافة محتوى هذه المادة قريباً. حالياً مادة <strong>اللغة الأجنبية 1 (English 101)</strong> متاحة بالكامل للمذاكرة والامتحان!
+            </p>
+            <div class="flex gap-2 justify-center pt-2">
+                <button onclick="closeComingSoon(); openSubject('english');" class="bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition">افتح الإنجليزي الآن</button>
+                <button onclick="closeComingSoon()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold px-5 py-2.5 rounded-xl transition">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Past Results Modal -->
+    <div id="results-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+                    <i data-lucide="history" class="w-5 h-5 text-indigo-700"></i>
+                    <span>سجل نتائجي السابقة (محفوظة على جهازك)</span>
+                </h3>
+                <button onclick="closeResultsModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modal-results-list" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+                <button onclick="clearAllResults()" class="text-xs font-bold text-rose-600 hover:underline flex items-center gap-1">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span>مسح كل النتائج</span>
+                </button>
+                <button onclick="closeResultsModal()" class="bg-slate-900 text-white text-sm font-bold px-5 py-2 rounded-xl">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center space-y-1 no-print">
+        <div class="text-xs sm:text-sm font-bold text-slate-700">
+            منصة محمود للمراجعة النهائية — الفرقة الأولى (<span class="text-indigo-800">MCI Academy</span>) — بالتوفيق في امتحانات 2/1!
+        </div>
+        <div class="text-[11px] sm:text-xs font-semibold text-amber-800">
+            تنويه: هذه المنصة من مجهود طالب شخصي لمساعدة الزملاء، وهي غير تابعة رسمياً لمعهد MCI Academy.
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // 1. KEYWORDS CHEAT SHEET DATA
+        // ============================================================
+        const KEYWORDS_CHEAT = [
+            { kw: 'Sender / sends / encodes / chooses channel', ar: 'الشخص الذي يبدأ الرسالة أو يرمّزها أو يختار القناة', ans: 'Sender (المرسل)' },
+            { kw: 'Receiver / receives / decodes / gives feedback', ar: 'الشخص الذي يستلم الرسالة أو يفك ترميزها أو يرد عليها', ans: 'Receiver (المستقبل)' },
+            { kw: 'Message / information being sent', ar: 'المعلومة أو الفكرة نفسها التي يتم إرسالها', ans: 'Message (الرسالة)' },
+            { kw: 'Channel / medium / email, phone, meeting', ar: 'الوسيلة أو القناة التي تنتقل عبرها الرسالة', ans: 'Channel (قناة الاتصال)' },
+            { kw: 'Process of exchanging information', ar: 'عملية تبادل المعلومات والأفكار بين شخصين أو أكثر', ans: 'Communication (الاتصال)' },
+            { kw: 'Manager to subordinate / instructions / policies / assigning tasks / evaluation', ar: 'من مدير لمرؤوس / تعليمات / سياسات / توزيع مهام / تقييم أداء', ans: 'Downward Communication (نازل)' },
+            { kw: 'Subordinate to manager / report / complaints / suggestions / new idea', ar: 'من مرؤوس لمدير / تقارير / شكاوى / مقترحات / فكرة جديدة', ans: 'Upward Communication (صاعد)' },
+            { kw: 'Same level / peers / teamwork / department heads / two supervisors', ar: 'نفس المستوى الإداري / الزملاء / رؤساء الأقسام / مشرفان', ans: 'Horizontal Communication (أفقي)' },
+            { kw: 'Official memo from CEO / structured channels', ar: 'مذكرة رسمية من المدير التنفيذي / قنوات رسمية معتمدة', ans: 'Formal Communication (رسمي)' },
+            { kw: 'Friendship / social interaction / gossip / casual chat', ar: 'صداقة / تفاعل اجتماعي / دردشة جانبية غير رسمية', ans: 'Informal Communication (غير رسمي)' },
+            { kw: 'Body language / facial expressions / eye contact / posture / gestures', ar: 'لغة الجسد / تعبيرات الوجه / التواصل بالعين / الوقفة / الإيماءات', ans: 'Non-verbal Communication (غير لفظي)' },
+            { kw: 'Introduction / Body / Conclusion', ar: 'أجزاء العرض التقديمي الناجح بالترتيب', ans: 'Presentation Structure' }
+        ];
+
+        // ============================================================
+        // 2. SUBJECTS DATA (English 101 FULL, others Coming Soon)
+        // ============================================================
+        const SUBJECTS = [
+            {
+                id: 'english',
+                available: true,
+                name: 'لغة أجنبية 1 (English 101)',
+                icon: 'languages',
+                color: 'from-blue-600 to-indigo-700',
+                desc: 'الوحدة 1: الاتصال (Communication) + الوحدة 2: الاتصال الشفهي والكتابي + جدول الكلمات المفتاحية + 57 سؤالاً.',
+                lessons: [
+                    // UNIT 1
+                    {
+                        unit: 'الوحدة 1: الاتصال (Communication)',
+                        title: '1. تعريف الاتصال والعناصر الأساسية الثلاثة',
+                        content: `
+                            <p><strong>What is Communication? (ما هو الاتصال؟)</strong><br>
+                            Communication is the process of exchanging information, ideas, thoughts, or feelings between two or more people.<br>
+                            <span class="text-slate-600">الاتصال هو عملية تبادل المعلومات والأفكار والمشاعر بين شخصين أو أكثر.</span></p>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5 text-sm">
+                                <div>• <strong>Sender (المرسل):</strong> الشخص الذي يبدأ الرسالة ويرسلها.</div>
+                                <div>• <strong>Message (الرسالة):</strong> المعلومة أو الفكرة نفسها التي نريد توصيلها.</div>
+                                <div>• <strong>Receiver (المستقبل):</strong> الشخص الذي يستلم الرسالة ويفهمها.</div>
+                            </div>`,
+                        simple: 'تخيل إنك بعت رسالة واتساب لصاحبك تقوله "الامتحان الساعة 9": إنت (المرسل Sender)، الكلام اللي كتبته هو (الرسالة Message)، وصاحبك اللي قرأها هو (المستقبل Receiver)!'
+                    },
+                    {
+                        unit: 'الوحدة 1: الاتصال (Communication)',
+                        title: '2. مكونات عملية الاتصال الخمسة الإضافية',
+                        content: `
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+                                <div>• <strong>Encoding (الترميز):</strong> تحويل الفكرة إلى كلمات أو رموز بواسطة <strong>المرسل (Sender)</strong>.</div>
+                                <div>• <strong>Channel (قناة الاتصال):</strong> الوسيلة التي تنتقل عبرها الرسالة (مكالمة، إيميل، لقاء مباشر).</div>
+                                <div>• <strong>Decoding (فك الترميز):</strong> تفسير الرسالة وفهمها بواسطة <strong>المستقبل (Receiver)</strong>.</div>
+                                <div>• <strong>Feedback (التغذية الراجعة):</strong> رد فعل المستقبل على الرسالة (بواسطة <strong>Receiver</strong>).</div>
+                                <div>• <strong>Noise (التشويش):</strong> أي عائق يمنع وصول الرسالة بوضوح (دوشة، نت ضعيف، إلخ).</div>
+                            </div>`,
+                        simple: 'المرسل بيعمل Encoding (زي ما بتحول فكرتك لكتابة أو كلام)، تبعتها في Channel (واتساب مثلاً)، صاحبك يعمل Decoding (يقراها ويفهمها)، ويرد عليك بـ "تمام" ده الـ Feedback! ولو النت قطع ده Noise.'
+                    },
+                    {
+                        unit: 'الوحدة 1: الاتصال (Communication)',
+                        title: '3. خطوات عملية الاتصال السبع (Steps 1–7)',
+                        content: `
+                            <p class="font-bold text-indigo-800">أولاً: خطوات المرسل (Sender: Steps 1–4)</p>
+                            <ol class="list-decimal list-inside space-y-1 text-sm bg-white border border-slate-200 rounded-xl p-4">
+                                <li>تطوير الفكرة (Developing the idea).</li>
+                                <li>ترميز الفكرة (Encoding).</li>
+                                <li>اختيار قناة الاتصال (Choosing the channel).</li>
+                                <li>إرسال الرسالة (Transmitting the message).</li>
+                            </ol>
+                            <p class="font-bold text-emerald-800">ثانياً: خطوات المستقبل (Receiver: Steps 5–7)</p>
+                            <ol start="5" class="list-decimal list-inside space-y-1 text-sm bg-white border border-slate-200 rounded-xl p-4">
+                                <li>استلام الرسالة (Receiving the message).</li>
+                                <li>فك الترميز والفهم (Decoding & understanding).</li>
+                                <li>إرسال التغذية الراجعة (Sending Feedback).</li>
+                            </ol>`,
+                        simple: 'مثال: إنت عايز تسأل الدكتور عن موعد تسليم البحث: (1) جتلك الفكرة في دماغك، (2) رتبت السؤال في جملة، (3) اخترت تسأله وجهاً لوجه بعد المحاضرة، (4) سألته فعلاً. كده دورك خلص! الدكتور بقى: (5) سمعك، (6) فهم سؤالك، (7) رد عليك "التسليم يوم الحد".'
+                    },
+                    {
+                        unit: 'الوحدة 1: الاتصال (Communication)',
+                        title: '4. أنواع الاتصال في المؤسسة (Formal, Informal & Directions)',
+                        content: `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                    <div class="font-black text-indigo-900 mb-1">1. Formal Communication (رسمي)</div>
+                                    <p>يمشي حسب الهيكل التنظيمي والقنوات الرسمية (مذكرة من المدير، إيميل رسمي، تقرير عمل).</p>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                    <div class="font-black text-indigo-900 mb-1">2. Informal Communication (غير رسمي)</div>
+                                    <p>العلاقات الشخصية والاجتماعية والدردشة بين الموظفين (Friendship / Gossip).</p>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                    <div class="font-black text-emerald-800 mb-1">3. Downward (رأسي نازل)</div>
+                                    <p>من المدير للمرؤوسين (تعليمات، سياسات، توزيع مهام، تقييم أداء).</p>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                    <div class="font-black text-amber-800 mb-1">4. Upward (رأسي صاعد)</div>
+                                    <p>من المرؤوس للمدير (تقارير، شكاوى، مقترحات، أفكار جديدة).</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 text-sm">
+                                <div class="font-black text-sky-800 mb-1">5. Horizontal Communication (الاتصال الأفقي)</div>
+                                <p>بين أشخاص في <strong>نفس المستوى الإداري (Same level / Peers)</strong> مثل رؤساء الأقسام أو مشرفين من قسمين مختلفين للتنسيق والعمل الجماعي.</p>
+                            </div>`,
+                        simple: 'المدير بيبعت أوامر لتحت = Downward (نازل). الموظف يرفع تقرير أو شكوى لفوق = Upward (صاعد). اتنين زمايل في نفس المستوى بيتفقوا = Horizontal (أفقي). والدردشة على القهوة = Informal!'
+                    },
+                    // UNIT 2
+                    {
+                        unit: 'الوحدة 2: الاتصال الشفهي والكتابي',
+                        title: '5. الاتصال اللفظي (Verbal) وغير اللفظي (Non-verbal)',
+                        content: `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1">
+                                    <div class="font-black text-indigo-900">Verbal Communication (لفظي)</div>
+                                    <p>أي اتصال يستخدم <strong>الكلمات</strong> سواء كانت منطوقة (Spoken) أو مكتوبة (Written).</p>
+                                    <p class="text-xs text-emerald-700 font-bold">ملاحظة امتحان مهمة: الاتصال الكتابي يُعتبر لفظياً (Verbal) لأنه يستخدم كلمات!</p>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1">
+                                    <div class="font-black text-rose-800">Non-verbal Communication (غير لفظي)</div>
+                                    <p>توصيل الرسائل <strong>بدون كلمات</strong>، مثل لغة الجسد وتعبيرات الوجه ونبرة الصوت.</p>
+                                </div>
+                            </div>`,
+                        simple: 'لو استخدمت كلمات (سواء اتكلمت أو كتبت) ده Verbal. إنما لو بصيت لحد بصة معينة أو هزيت راسك من غير ما تنطق، ده Non-verbal!'
+                    },
+                    {
+                        unit: 'الوحدة 2: الاتصال الشفهي والكتابي',
+                        title: '6. الاتصال الشفهي (Spoken/Oral): المزايا والعيوب والقواعد',
+                        content: `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                                    <div class="font-black text-emerald-900 mb-1">المزايا (Advantages)</div>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>سريع ومباشر (Fast & direct).</li>
+                                        <li>تغذية راجعة فورية (Immediate feedback).</li>
+                                        <li>يمكن رؤية لغة الجسد والمشاعر.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+                                    <div class="font-black text-rose-900 mb-1">العيوب (Disadvantages)</div>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>لا يوجد سجل مكتوب دائم (No permanent record).</li>
+                                        <li>قد يحدث نسيان أو سوء فهم بسرعة.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 text-sm">
+                                <strong>قواعد الاتصال الشفهي الناجح:</strong> كن واضحاً (Be clear)، كن مهذباً (Be polite)، استخدم صوتاً وسرعة مناسبة، واستمع جيداً (Listen actively).
+                            </div>`,
+                        simple: 'المكالمة أو الكلام وجهاً لوجه سريع وبتاخد ردك في ساعتها، بس عيبه إن مفيش ورقة إثبات لو حد قال "أنا مقلتش كده!"'
+                    },
+                    {
+                        unit: 'الوحدة 2: الاتصال الشفهي والكتابي',
+                        title: '7. لغة الجسد والاتصال غير اللفظي (Body Language)',
+                        content: `
+                            <p class="text-sm">يشمل الاتصال غير اللفظي 8 عناصر أساسية:</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm font-bold text-center">
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">تعبيرات الوجه<br><span class="text-slate-500 font-normal">Facial expressions</span></div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">التواصل بالعين<br><span class="text-slate-500 font-normal">Eye contact</span></div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">الإيماءات<br><span class="text-slate-500 font-normal">Gestures</span></div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">وضعية الجسم<br><span class="text-slate-500 font-normal">Posture</span></div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">نبرة الصوت<br><span class="text-slate-500 font-normal">Tone of voice</span></div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">المظهر الخارجي<br><span class="text-slate-500 font-normal">Appearance</span></div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">المساحة الشخصية<br><span class="text-slate-500 font-normal">Personal space</span></div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3">الصمت<br><span class="text-slate-500 font-normal">Silence</span></div>
+                            </div>`,
+                        simple: 'ممكن واحد يقولك "أنا تمام" بس نبرة صوته ووشه حزين! ساعتها لغة الجسد بتقول الحقيقة أكتر من الكلام.'
+                    },
+                    {
+                        unit: 'الوحدة 2: الاتصال الشفهي والكتابي',
+                        title: '8. العروض التقديمية (Presentations)',
+                        content: `
+                            <p class="text-sm">لعمل عرض تقديمي (Presentation) ناجح أمام الجمهور، يتكون من 3 أجزاء رئيسية:</p>
+                            <div class="space-y-2 text-sm bg-white border border-slate-200 rounded-xl p-4">
+                                <div><strong>1. المقدمة (Introduction):</strong> الترحيب بالجمهور، التعريف بنفسك، وذكر عنوان الموضوع.</div>
+                                <div><strong>2. العرض / المحتوى (Body):</strong> شرح الأفكار الرئيسية بالتفصيل والأمثلة.</div>
+                                <div><strong>3. الخاتمة (Conclusion):</strong> تلخيص أهم النقاط، شكر الجمهور، وفتح باب الأسئلة (Q&A).</div>
+                            </div>`,
+                        simple: 'زي أي موضوع تعبير أو برزنتيشن في المعهد: بتسلم وتقول هتتكلم في إيه (مقدمة)، تشرح الموضوع (عرض)، وتلخص وتقول شكراً (خاتمة).'
+                    },
+                    {
+                        unit: 'الوحدة 2: الاتصال الشفهي والكتابي',
+                        title: '9. الاتصال الكتابي (Written Communication)',
+                        content: `
+                            <p class="text-sm">أشكال الاتصال الكتابي: البريد الإلكتروني (Emails)، الخطابات (Letters)، المذكرات (Memos)، والتقارير (Reports).</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                                    <div class="font-black text-emerald-900 mb-1">المزايا (Advantages)</div>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>يوفر سجلاً دائماً يمكن الرجوع إليه (Permanent record).</li>
+                                        <li>دقيق ورسمي ويمكن مراجعته قبل الإرسال.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+                                    <div class="font-black text-rose-900 mb-1">العيوب (Disadvantages)</div>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>أبطأ من الشفهي (Time-consuming).</li>
+                                        <li>تغذية راجعة متأخرة (Delayed feedback).</li>
+                                        <li>يفتقد نبرة الصوت ولغة الجسد.</li>
+                                    </ul>
+                                </div>
+                            </div>`,
+                        simple: 'الإيميل أو المذكرة ميزته إنه "مستند رسمي متسجل" محدش يقدر ينكره، بس عيبه إنه بياخد وقت على ما تكتبه وعلى ما يرد عليك.'
+                    }
+                ],
+                questions: [
+                    // ================= PART A: MCQ (24 Questions) =================
+                    { id: 'a1', type: 'mcq', part: 'Part A', q: '1. What is the process of exchanging information, ideas, or feelings between people?', options: ['A) Management', 'B) Communication', 'C) Accounting', 'D) Marketing'], answer: 1, exp: 'الكلمة المفتاحية: exchanging information (تبادل المعلومات) = Communication (الاتصال).' },
+                    { id: 'a2', type: 'mcq', part: 'Part A', q: '2. Which of the following is an example of formal communication?', options: ['A) Chatting with a friend during lunch', 'B) An official memo from the CEO', 'C) Gossip in the hallway', 'D) A casual phone call between peers'], answer: 1, exp: 'الكلمة المفتاحية: official memo from the CEO (مذكرة رسمية من المدير التنفيذي) = Formal communication.' },
+                    { id: 'a3', type: 'mcq', part: 'Part A', q: '3. Communication flowing from a manager to a subordinate is called:', options: ['A) Upward', 'B) Horizontal', 'C) Downward', 'D) Informal'], answer: 2, exp: 'الكلمة المفتاحية: manager to subordinate (من مدير لمرؤوس) = Downward (نازل).' },
+                    { id: 'a4', type: 'mcq', part: 'Part A', q: '4. When a subordinate submits a report to a manager, it is:', options: ['A) Downward', 'B) Upward', 'C) Horizontal', 'D) Informal'], answer: 1, exp: 'الكلمة المفتاحية: subordinate submits a report (مرؤوس يقدم تقريراً) = Upward (صاعد).' },
+                    { id: 'a5', type: 'mcq', part: 'Part A', q: '5. Communication between employees at the same level is known as:', options: ['A) Upward', 'B) Horizontal', 'C) Downward', 'D) Formal only'], answer: 1, exp: 'الكلمة المفتاحية: same level (نفس المستوى) = Horizontal (أفقي).' },
+                    { id: 'a6', type: 'mcq', part: 'Part A', q: '6. Teamwork and coordination among peers represent:', options: ['A) Upward communication', 'B) Downward communication', 'C) Horizontal communication', 'D) Noise'], answer: 2, exp: 'الكلمة المفتاحية: peers (الزملاء/الأقران) = Horizontal (أفقي).' },
+                    { id: 'a7', type: 'mcq', part: 'Part A', q: '7. Giving instructions and explaining company policies is:', options: ['A) Upward', 'B) Downward', 'C) Horizontal', 'D) Informal'], answer: 1, exp: 'الكلمة المفتاحية: instructions and policies (تعليمات وسياسات) = Downward (نازل).' },
+                    { id: 'a8', type: 'mcq', part: 'Part A', q: '8. Employee complaints and suggestions sent to management are:', options: ['A) Downward', 'B) Upward', 'C) Horizontal', 'D) Decoding'], answer: 1, exp: 'الكلمة المفتاحية: complaints and suggestions (شكاوى ومقترحات) = Upward (صاعد).' },
+                    { id: 'a9', type: 'mcq', part: 'Part A', q: '9. A meeting between department heads is an example of:', options: ['A) Downward', 'B) Horizontal', 'C) Upward', 'D) Feedback'], answer: 1, exp: 'الكلمة المفتاحية: department heads (رؤساء الأقسام - نفس المستوى) = Horizontal (أفقي).' },
+                    { id: 'a10', type: 'mcq', part: 'Part A', q: '10. Performance evaluation given by a supervisor to a worker is:', options: ['A) Upward', 'B) Downward', 'C) Horizontal', 'D) Informal'], answer: 1, exp: 'الكلمة المفتاحية: performance evaluation (تقييم الأداء من مشرف لعامل) = Downward (نازل).' },
+                    { id: 'a11', type: 'mcq', part: 'Part A', q: '11. Suggesting a new idea to your manager is:', options: ['A) Downward', 'B) Upward', 'C) Horizontal', 'D) Channel'], answer: 1, exp: 'الكلمة المفتاحية: suggesting a new idea to manager (اقتراح فكرة جديدة للمدير) = Upward (صاعد).' },
+                    { id: 'a12', type: 'mcq', part: 'Part A', q: '12. Communication based on friendship and social interaction is:', options: ['A) Formal', 'B) Upward', 'C) Informal', 'D) Downward'], answer: 2, exp: 'الكلمة المفتاحية: friendship and social interaction (صداقة وتفاعل اجتماعي) = Informal (غير رسمي).' },
+                    { id: 'a13', type: 'mcq', part: 'Part A', q: '13. A manager assigning tasks to employees is an example of:', options: ['A) Upward', 'B) Downward', 'C) Horizontal', 'D) Informal'], answer: 1, exp: 'الكلمة المفتاحية: assigning tasks (توزيع المهام) = Downward (نازل).' },
+                    { id: 'a14', type: 'mcq', part: 'Part A', q: '14. A suggestion box in a company supports:', options: ['A) Downward', 'B) Upward', 'C) Horizontal', 'D) Noise'], answer: 1, exp: 'الكلمة المفتاحية: suggestion box (صندوق الاقتراحات) = Upward (صاعد).' },
+                    { id: 'a15', type: 'mcq', part: 'Part A', q: '15. Two supervisors from different departments discussing work is:', options: ['A) Upward', 'B) Downward', 'C) Horizontal', 'D) Formal downward'], answer: 2, exp: 'الكلمة المفتاحية: two supervisors (مشرفان - نفس المستوى) = Horizontal (أفقي).' },
+                    { id: 'a16', type: 'mcq', part: 'Part A', q: '16. The person who initiates and sends the message is the:', options: ['A) Sender', 'B) Receiver', 'C) Channel', 'D) Feedback'], answer: 0, exp: 'الكلمة المفتاحية: sends the message (يرسل الرسالة) = Sender (المرسل).' },
+                    { id: 'a17', type: 'mcq', part: 'Part A', q: '17. The person who receives the message is the:', options: ['A) Sender', 'B) Receiver', 'C) Channel', 'D) Noise'], answer: 1, exp: 'الكلمة المفتاحية: receives the message (يستلم الرسالة) = Receiver (المستقبل).' },
+                    { id: 'a18', type: 'mcq', part: 'Part A', q: '18. The medium through which the message travels is the:', options: ['A) Sender', 'B) Receiver', 'C) Encoding', 'D) Channel'], answer: 3, exp: 'الكلمة المفتاحية: medium (الوسيلة) = Channel (قناة الاتصال).' },
+                    { id: 'a19', type: 'mcq', part: 'Part A', q: '19. Who decodes and interprets the message?', options: ['A) Sender', 'B) Receiver', 'C) Channel', 'D) Noise'], answer: 1, exp: 'الكلمة المفتاحية: decodes (يفك الترميز) = Receiver (المستقبل).' },
+                    { id: 'a20', type: 'mcq', part: 'Part A', q: '20. Who encodes the idea into words or symbols?', options: ['A) Sender', 'B) Receiver', 'C) Feedback', 'D) Noise'], answer: 0, exp: 'الكلمة المفتاحية: encodes (يرمّز الفكرة) = Sender (المرسل).' },
+                    { id: 'a21', type: 'mcq', part: 'Part A', q: '21. Who provides feedback in the communication process?', options: ['A) Sender', 'B) Receiver', 'C) Channel', 'D) Noise'], answer: 1, exp: 'الكلمة المفتاحية: provides feedback (يقدم التغذية الراجعة) = Receiver (المستقبل).' },
+                    { id: 'a22', type: 'mcq', part: 'Part A', q: '22. Who chooses the communication channel?', options: ['A) Sender', 'B) Receiver', 'C) Feedback', 'D) Noise'], answer: 0, exp: 'الكلمة المفتاحية: chooses the channel (يختار القناة) = Sender (المرسل).' },
+                    { id: 'a23', type: 'mcq', part: 'Part A', q: '23. The actual information or idea being sent is called the:', options: ['A) Sender', 'B) Channel', 'C) Message', 'D) Noise'], answer: 2, exp: 'الكلمة المفتاحية: information being sent (المعلومة المرسلة) = Message (الرسالة).' },
+                    { id: 'a24', type: 'mcq', part: 'Part A', q: '24. The whole process of exchanging information between sender and receiver is:', options: ['A) Encoding', 'B) Decoding', 'C) Noise', 'D) Communication'], answer: 3, exp: 'العملية الكاملة لتبادل المعلومات هي Communication (الاتصال).' },
+
+                    // ================= PART B: TRANSLATION (7 Questions) =================
+                    { id: 'b1', type: 'translation', part: 'Part B', q: '1. ترجم إلى الإنجليزية: "الاتصال الرسمي"', keywords: ['formal'], model: 'Formal communication', exp: 'الاتصال الرسمي = Formal communication.' },
+                    { id: 'b2', type: 'translation', part: 'Part B', q: '2. ترجم إلى الإنجليزية: "الاتصال غير الرسمي"', keywords: ['informal'], model: 'Informal communication', exp: 'الاتصال غير الرسمي = Informal communication.' },
+                    { id: 'b3', type: 'translation', part: 'Part B', q: '3. ترجم إلى الإنجليزية: "الاتصال الأفقي"', keywords: ['horizontal'], model: 'Horizontal communication', exp: 'الاتصال الأفقي = Horizontal communication.' },
+                    { id: 'b4', type: 'translation', part: 'Part B', q: '4. ترجم إلى الإنجليزية: "الاتصال من الأسفل للأعلى (الصاعد)"', keywords: ['upward'], model: 'Upward communication', exp: 'الاتصال الصاعد = Upward communication.' },
+                    { id: 'b5', type: 'translation', part: 'Part B', q: '5. ترجم إلى الإنجليزية: "الاتصال من الأعلى للأسفل (النازل)"', keywords: ['downward'], model: 'Downward communication', exp: 'الاتصال النازل = Downward communication.' },
+                    { id: 'b6', type: 'translation', part: 'Part B', q: '6. ترجم إلى العربية: "Horizontal communication happens between employees at the same level."', keywords: ['أفقي', 'الأفقي', 'نفس', 'المستوى', 'موظفين'], model: 'يحدث الاتصال الأفقي بين الموظفين في نفس المستوى الإداري.', exp: 'Horizontal = أفقي، same level = نفس المستوى.' },
+                    { id: 'b7', type: 'translation', part: 'Part B', q: '7. ترجم إلى العربية: "Informal communication is based on friendship and social interaction."', keywords: ['غير رسمي', 'صداقة', 'اجتماعي', 'تفاعل'], model: 'يعتمد الاتصال غير الرسمي على الصداقة والتفاعل الاجتماعي.', exp: 'Informal = غير رسمي، friendship = صداقة.' },
+
+                    // ================= PART C: TRUE/FALSE (23 Questions) =================
+                    { id: 'c1', type: 'tf', part: 'Part C', q: '1. Communication is the process of exchanging information between two or more people.', answer: true, exp: 'صح (T) — ده التعريف الأساسي للاتصال.' },
+                    { id: 'c2', type: 'tf', part: 'Part C', q: '2. Feedback is provided by the sender.', answer: false, exp: 'خطأ (F) — التغذية الراجعة (Feedback) يقدمها المستقبل (Receiver) وليس المرسل.' },
+                    { id: 'c3', type: 'tf', part: 'Part C', q: '3. The receiver chooses the communication channel.', answer: false, exp: 'خطأ (F) — المرسل (Sender) هو الذي يختار القناة المناسبة لإرسال الرسالة.' },
+                    { id: 'c4', type: 'tf', part: 'Part C', q: '4. Encoding is done by the sender.', answer: true, exp: 'صح (T) — المرسل يحول فكرته إلى كلمات أو رموز (Encoding).' },
+                    { id: 'c5', type: 'tf', part: 'Part C', q: '5. Decoding is done by the sender.', answer: false, exp: 'خطأ (F) — فك الترميز (Decoding) يقوم به المستقبل (Receiver).' },
+                    { id: 'c6', type: 'tf', part: 'Part C', q: '6. Noise can prevent the message from being understood clearly.', answer: true, exp: 'صح (T) — التشويش يعيق فهم الرسالة بوضوح.' },
+                    { id: 'c7', type: 'tf', part: 'Part C', q: '7. Downward communication flows from subordinates to managers.', answer: false, exp: 'خطأ (F) — الاتصال النازل (Downward) يكون من المدير للمرؤوس، وليس العكس.' },
+                    { id: 'c8', type: 'tf', part: 'Part C', q: '8. Upward communication includes reports, complaints, and suggestions.', answer: true, exp: 'صح (T) — التقارير والشكاوى والمقترحات تُرفع من المرؤوس للمدير (Upward).' },
+                    { id: 'c9', type: 'tf', part: 'Part C', q: '9. Horizontal communication takes place between people at the same level.', answer: true, exp: 'صح (T) — الاتصال الأفقي يكون بين الزملاء أو رؤساء الأقسام في نفس المستوى.' },
+                    { id: 'c10', type: 'tf', part: 'Part C', q: '10. Informal communication always follows the official organizational chart.', answer: false, exp: 'خطأ (F) — الاتصال الرسمي (Formal) هو الذي يتبع الهيكل التنظيمي الرسمي.' },
+                    { id: 'c11', type: 'tf', part: 'Part C', q: '11. An official memo from the CEO is an example of formal communication.', answer: true, exp: 'صح (T) — المذكرة الرسمية من المدير التنفيذي مثال واضح للاتصال الرسمي.' },
+                    { id: 'c12', type: 'tf', part: 'Part C', q: '12. Gossip in the hallway is formal communication.', answer: false, exp: 'خطأ (F) — الدردشة الجانبية مثال للاتصال غير الرسمي (Informal).' },
+                    { id: 'c13', type: 'tf', part: 'Part C', q: '13. Performance evaluation from a manager to an employee is downward communication.', answer: true, exp: 'صح (T) — تقييم الأداء يصدر من الأعلى للأسفل (Downward).' },
+                    { id: 'c14', type: 'tf', part: 'Part C', q: '14. A meeting between two department heads is horizontal communication.', answer: true, exp: 'صح (T) — رئيسا قسمين في نفس المستوى الإداري = أفقي (Horizontal).' },
+                    { id: 'c15', type: 'tf', part: 'Part C', q: '15. Written communication is considered verbal communication.', answer: true, exp: 'صح (T) — لأنه يستخدم الكلمات، سواء كانت مكتوبة أو منطوقة.' },
+                    { id: 'c16', type: 'tf', part: 'Part C', q: '16. Body language and facial expressions are non-verbal communication.', answer: true, exp: 'صح (T) — لأنها لا تستخدم كلمات.' },
+                    { id: 'c17', type: 'tf', part: 'Part C', q: '17. Spoken communication always provides a permanent written record.', answer: false, exp: 'خطأ (F) — الاتصال الكتابي (Written) هو الذي يوفر سجلاً دائماً.' },
+                    { id: 'c18', type: 'tf', part: 'Part C', q: '18. Immediate feedback is an advantage of spoken communication.', answer: true, exp: 'صح (T) — تحصل على الرد فوراً في الاتصال الشفهي.' },
+                    { id: 'c19', type: 'tf', part: 'Part C', q: '19. A good presentation consists of an introduction, body, and conclusion.', answer: true, exp: 'صح (T) — هذه هي الأجزاء الثلاثة للعرض التقديمي الناجح.' },
+                    { id: 'c20', type: 'tf', part: 'Part C', q: '20. Eye contact is a form of written communication.', answer: false, exp: 'خطأ (F) — التواصل بالعين من الاتصال غير اللفظي (Non-verbal).' },
+                    { id: 'c21', type: 'tf', part: 'Part C', q: '21. Written communication is always faster than face-to-face speaking.', answer: false, exp: 'خطأ (F) — الشفهي أسرع من الكتابي.' },
+                    { id: 'c22', type: 'tf', part: 'Part C', q: '22. Tone of voice is part of non-verbal communication.', answer: true, exp: 'صح (T) — نبرة الصوت تؤثر في المعنى وهي من العناصر غير اللفظية.' },
+                    { id: 'c23', type: 'tf', part: 'Part C', q: '23. The sender is responsible for receiving and decoding the message.', answer: false, exp: 'خطأ (F) — المستقبل (Receiver) هو المسؤول عن الاستلام وفك الترميز.' },
+
+                    // ================= ESSAY (3 Practice Questions) =================
+                    { id: 'e1', type: 'essay', part: 'مقالي', q: '1. اذكر الفرق بين (Formal) و (Informal Communication) مع ذكر مثال لكل منهما.', keywords: ['رسمي', 'غير رسمي', 'مذكرة', 'صداقة', 'هيكل', 'formal', 'informal', 'memo'], model: 'الاتصال الرسمي (Formal) يتبع القنوات والهيكل التنظيمي مثل المذكرات الرسمية من المدير (Official memo). أما غير الرسمي (Informal) فيقوم على العلاقات الشخصية والصداقة مثل الدردشة بين الزملاء.' },
+                    { id: 'e2', type: 'essay', part: 'مقالي', q: '2. ما الفرق بين (Downward) و (Upward) و (Horizontal Communication)؟', keywords: ['مدير', 'مرؤوس', 'نازل', 'صاعد', 'أفقي', 'نفس المستوى', 'تقرير', 'تعليمات'], model: 'Downward (نازل): من المدير للمرؤوس (تعليمات وتقييم أداء). Upward (صاعد): من المرؤوس للمدير (تقارير ومقترحات). Horizontal (أفقي): بين موظفين في نفس المستوى للتنسيق.' },
+                    { id: 'e3', type: 'essay', part: 'مقالي', q: '3. اذكر ميزتين وعيبين لكل من الاتصال الشفهي (Spoken) والاتصال الكتابي (Written).', keywords: ['سريع', 'تغذية راجعة', 'سجل دائم', 'بطيء', 'permanent', 'feedback', 'fast'], model: 'الشفهي: ميزاته (سريع وتغذية راجعة فورية)، عيوبه (لا يوجد سجل دائم وسهل النسيان). الكتابي: ميزاته (سجل دائم ودقيق ورسمي)، عيوبه (بطيء وتغذية راجعة متأخرة).' }
+                ]
+            },
+            // Remaining 5 subjects marked as COMING SOON
+            { id: 'economics', available: false, name: 'مبادئ الاقتصاد', icon: 'trending-up', color: 'from-emerald-600 to-teal-700', desc: 'سيتم إضافة الشرح التفاعلي وبنك الأسئلة لهذه المادة قريباً بإذن الله.' },
+            { id: 'management', available: false, name: 'مبادئ إدارة الأعمال', icon: 'briefcase', color: 'from-purple-600 to-violet-700', desc: 'سيتم إضافة الشرح التفاعلي وبنك الأسئلة لهذه المادة قريباً بإذن الله.' },
+            { id: 'accounting', available: false, name: 'مبادئ المحاسبة المالية', icon: 'calculator', color: 'from-amber-500 to-orange-600', desc: 'سيتم إضافة الشرح التفاعلي وبنك الأسئلة لهذه المادة قريباً بإذن الله.' },
+            { id: 'law', available: false, name: 'مبادئ القانون', icon: 'scale', color: 'from-slate-700 to-slate-900', desc: 'سيتم إضافة الشرح التفاعلي وبنك الأسئلة لهذه المادة قريباً بإذن الله.' },
+            { id: 'politics', available: false, name: 'مبادئ العلوم السياسية', icon: 'landmark', color: 'from-rose-600 to-pink-700', desc: 'سيتم إضافة الشرح التفاعلي وبنك الأسئلة لهذه المادة قريباً بإذن الله.' }
+        ];
+
+        // ============================================================
+        // 3. STATE & LOCAL STORAGE
+        // ============================================================
+        const STORAGE_KEY = 'mci_mahmoud_results_v2';
+        let savedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        let currentSubject = null;
+        let currentStudyStep = 0;
+
+        let selectedQType = 'all';
+        let selectedCMode = 'instant';
+        let activeQuestions = [];
+        let userAnswers = {};
+        let essaySelfGrades = {};
+        let lockedQuestions = {};
+
+        // ============================================================
+        // 4. COUNTDOWN & HELPERS
+        // ============================================================
+        function updateCountdown() {
+            const now = new Date();
+            let target = new Date(now.getFullYear(), 0, 2); // Jan 2
+            if (now > target) target = new Date(now.getFullYear() + 1, 0, 2);
+            const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+            const text = diffDays <= 1 ? 'الامتحانات تبدأ غداً (2/1) بالتوفيق!' : `متبقي ${diffDays} يوم على امتحانات 2/1`;
+            document.getElementById('countdown-text').textContent = text;
+            document.getElementById('countdown-text-mobile').textContent = text;
+        }
+
+        function saveToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
+        }
+
+        function getGradeInfo(pct) {
+            if (pct >= 85) return { label: 'ممتاز', cls: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
+            if (pct >= 75) return { label: 'جيد جداً', cls: 'text-blue-700 bg-blue-50 border-blue-200' };
+            if (pct >= 65) return { label: 'جيد', cls: 'text-indigo-700 bg-indigo-50 border-indigo-200' };
+            if (pct >= 50) return { label: 'مقبول', cls: 'text-amber-700 bg-amber-50 border-amber-200' };
+            return { label: 'يحتاج مراجعة', cls: 'text-rose-700 bg-rose-50 border-rose-200' };
+        }
+
+        // ============================================================
+        // 5. HOME VIEW RENDERING
+        // ============================================================
+        function renderHome() {
+            const grid = document.getElementById('subjects-grid');
+            grid.innerHTML = '';
+
+            SUBJECTS.forEach(sub => {
+                const res = savedResults[sub.id];
+                const card = document.createElement('div');
+
+                if (sub.available) {
+                    card.className = 'bg-white rounded-3xl border-2 border-indigo-200 p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-4 relative overflow-hidden';
+                    const scoreBadge = res
+                        ? `<div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full border ${getGradeInfo(res.percent).cls}">
+                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                             <span>آخر نتيجة: ${res.percent}% (${res.grade})</span>
+                           </div>`
+                        : `<div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                             <span>متاحة الآن بالكامل</span>
+                           </div>`;
+
+                    card.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${sub.color} text-white flex items-center justify-center shadow-md shrink-0">
+                                    <i data-lucide="${sub.icon}" class="w-6 h-6"></i>
+                                </div>
+                                ${scoreBadge}
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-slate-900">${sub.name}</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">${sub.desc}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-slate-100">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                                <span>9 دروس تفاعلية + كلمات مفتاحية</span>
+                                <span>57 سؤال</span>
+                            </div>
+                            <button onclick="openSubject('${sub.id}')" class="w-full bg-indigo-900 hover:bg-indigo-800 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 active:scale-95 shadow-sm">
+                                <span>ابدأ المذاكرة والامتحان</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    card.className = 'bg-slate-50/80 rounded-3xl border border-slate-200 p-5 flex flex-col justify-between gap-4 opacity-85 hover:opacity-100 transition';
+                    card.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="${sub.icon}" class="w-6 h-6"></i>
+                                </div>
+                                <div class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                    <span>قريباً</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-black text-slate-700">${sub.name}</h4>
+                                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mt-1">${sub.desc}</p>
+                            </div>
+                        </div>
+                        <button onclick="openComingSoon('${sub.name}')" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-600 font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                            <span>قريباً</span>
+                        </button>
+                    `;
+                }
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function openComingSoon(name) {
+            document.getElementById('cs-title').textContent = `${name} — قريباً`;
+            document.getElementById('coming-soon-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeComingSoon() {
+            document.getElementById('coming-soon-modal').classList.add('hidden');
+        }
+
+        function goHome() {
+            document.getElementById('view-subject').classList.add('hidden');
+            document.getElementById('view-home').classList.remove('hidden');
+            renderHome();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 6. SUBJECT VIEW & TABS
+        // ============================================================
+        function openSubject(subjectId) {
+            const sub = SUBJECTS.find(s => s.id === subjectId);
+            if (!sub || !sub.available) return;
+            currentSubject = sub;
+            currentStudyStep = 0;
+
+            document.getElementById('subject-title').textContent = sub.name;
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-subject').classList.remove('hidden');
+
+            // Render Keywords table
+            const tbody = document.getElementById('keywords-table-body');
+            tbody.innerHTML = KEYWORDS_CHEAT.map(row => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="p-3.5 font-bold text-indigo-900 ltr text-left">${row.kw}</td>
+                    <td class="p-3.5 text-slate-700 font-semibold">${row.ar}</td>
+                    <td class="p-3.5 font-black text-emerald-700 whitespace-nowrap">${row.ans}</td>
+                </tr>
+            `).join('');
+
+            selectQType('all');
+            selectCMode('instant');
+            document.getElementById('exam-setup').classList.remove('hidden');
+            document.getElementById('exam-active').classList.add('hidden');
+
+            renderStudyStep();
+            renderResultView();
+            switchTab('study');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(tab) {
+            ['study', 'keywords', 'exam', 'result'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = t === tab
+                    ? 'tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white text-indigo-900 shadow-sm'
+                    : 'tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+            });
+            if (tab === 'result') renderResultView();
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // 7. STEP-BY-STEP STUDY
+        // ============================================================
+        function renderStudyStep() {
+            const lessons = currentSubject.lessons;
+            const lesson = lessons[currentStudyStep];
+            const total = lessons.length;
+            const pct = Math.round(((currentStudyStep + 1) / total) * 100);
+
+            document.getElementById('study-unit-badge').textContent = lesson.unit;
+            document.getElementById('study-step-badge').textContent = `الدرس ${currentStudyStep + 1} من ${total}`;
+            document.getElementById('study-progress-pct').textContent = `${pct}%`;
+            document.getElementById('study-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('study-title').textContent = lesson.title;
+            document.getElementById('study-body').innerHTML = lesson.content;
+            document.getElementById('study-simple-text').textContent = lesson.simple;
+            document.getElementById('study-simple-box').classList.add('hidden');
+
+            document.getElementById('prev-step-btn').disabled = currentStudyStep === 0;
+            document.getElementById('understood-btn-text').textContent =
+                currentStudyStep === total - 1 ? 'فهمت! انتقل للامتحان الآن' : 'نعم، فهمت! انتقل للخطوة التالية';
+            lucide.createIcons();
+        }
+
+        function showSimpleExplanation() {
+            const box = document.getElementById('study-simple-box');
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function handleUnderstood() {
+            if (currentStudyStep < currentSubject.lessons.length - 1) {
+                currentStudyStep++;
+                renderStudyStep();
+                window.scrollTo({ top: 120, behavior: 'smooth' });
+            } else {
+                switchTab('exam');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevStudyStep() {
+            if (currentStudyStep > 0) {
+                currentStudyStep--;
+                renderStudyStep();
+            }
+        }
+
+        // ============================================================
+        // 8. EXAM ENGINE
+        // ============================================================
+        function selectQType(type) {
+            selectedQType = type;
+            document.querySelectorAll('.qtype-btn').forEach(btn => {
+                const active = btn.dataset.qtype === type;
+                btn.className = active
+                    ? 'qtype-btn p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 text-center font-extrabold text-xs sm:text-sm transition shadow-sm'
+                    : 'qtype-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 text-center font-bold text-xs sm:text-sm transition';
+            });
+        }
+
+        function selectCMode(mode) {
+            selectedCMode = mode;
+            document.querySelectorAll('.cmode-btn').forEach(btn => {
+                const active = btn.dataset.cmode === mode;
+                btn.className = active
+                    ? 'cmode-btn p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 text-right transition flex items-start gap-3 shadow-sm'
+                    : 'cmode-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-right transition flex items-start gap-3';
+            });
+        }
+
+        function startExam(mode) {
+            if (mode === 'wrong') {
+                const prev = savedResults[currentSubject.id];
+                if (!prev || !prev.wrongIds || prev.wrongIds.length === 0) return;
+                activeQuestions = currentSubject.questions.filter(q => prev.wrongIds.includes(q.id));
+                switchTab('exam');
+            } else {
+                activeQuestions = selectedQType === 'all'
+                    ? [...currentSubject.questions]
+                    : currentSubject.questions.filter(q => q.type === selectedQType);
+            }
+
+            userAnswers = {};
+            essaySelfGrades = {};
+            lockedQuestions = {};
+
+            document.getElementById('exam-setup').classList.add('hidden');
+            document.getElementById('exam-active').classList.remove('hidden');
+            document.getElementById('exam-mode-pill').textContent = selectedCMode === 'instant' ? 'تصحيح فوري ⚡' : 'تصحيح في النهاية 📝';
+
+            renderQuestions();
+            updateExamProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelExam() {
+            document.getElementById('exam-active').classList.add('hidden');
+            document.getElementById('exam-setup').classList.remove('hidden');
+        }
+
+        function updateExamProgress() {
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('exam-progress-pill').textContent = `تم حل ${answered} / ${activeQuestions.length}`;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            activeQuestions.forEach((q, idx) => {
+                const typeColor = q.type === 'mcq' ? 'bg-blue-50 text-blue-700'
+                    : q.type === 'tf' ? 'bg-emerald-50 text-emerald-700'
+                    : q.type === 'translation' ? 'bg-purple-50 text-purple-700'
+                    : 'bg-amber-50 text-amber-800';
+
+                const isEnglishQ = q.type === 'mcq' || q.type === 'tf';
+
+                const card = document.createElement('div');
+                card.id = `q-card-${q.id}`;
+                card.className = 'bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4';
+
+                let bodyHTML = '';
+                if (q.type === 'mcq') {
+                    bodyHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 ltr">` +
+                        q.options.map((opt, oIdx) => `
+                            <button type="button" id="opt-${q.id}-${oIdx}" onclick="answerObj('${q.id}', ${oIdx})" class="opt-btn-${q.id} text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-400 bg-slate-50/50 text-sm font-bold text-slate-800 transition flex items-center gap-2.5">
+                                <span>${opt}</span>
+                            </button>
+                        `).join('') + `</div>`;
+                } else if (q.type === 'tf') {
+                    bodyHTML = `
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="opt-${q.id}-true" onclick="answerObj('${q.id}', true)" class="opt-btn-${q.id} p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-400 bg-slate-50/50 text-sm font-extrabold text-slate-800 transition flex items-center justify-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+                                <span>صح (True)</span>
+                            </button>
+                            <button type="button" id="opt-${q.id}-false" onclick="answerObj('${q.id}', false)" class="opt-btn-${q.id} p-3.5 rounded-xl border-2 border-slate-200 hover:border-rose-400 bg-slate-50/50 text-sm font-extrabold text-slate-800 transition flex items-center justify-center gap-2">
+                                <i data-lucide="x" class="w-4 h-4 text-rose-600"></i>
+                                <span>خطأ (False)</span>
+                            </button>
+                        </div>`;
+                } else {
+                    bodyHTML = `
+                        <div class="space-y-3">
+                            <textarea id="essay-input-${q.id}" oninput="answerEssay('${q.id}', this.value)" rows="2" placeholder="اكتب إجابتك هنا..." class="w-full p-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm font-medium resize-none"></textarea>
+                            <div id="essay-eval-${q.id}" class="hidden space-y-3"></div>
+                            <button type="button" onclick="evaluateEssay('${q.id}')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition inline-flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>تقييم إجابتي وإظهار النموذجية</span>
+                            </button>
+                        </div>`;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-slate-500">سؤال ${idx + 1}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${typeColor}">${q.part}</span>
+                    </div>
+                    <p class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed ${isEnglishQ ? 'ltr text-left' : ''}">${q.q}</p>
+                    ${bodyHTML}
+                    <div id="instant-exp-${q.id}" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-bold leading-relaxed"></div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function answerObj(qId, val) {
+            if (lockedQuestions[qId]) return;
+            const q = activeQuestions.find(x => x.id === qId);
+            userAnswers[qId] = val;
+            updateExamProgress();
+
+            document.querySelectorAll(`.opt-btn-${qId}`).forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'border-emerald-600', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+            });
+
+            if (selectedCMode === 'instant') {
+                lockedQuestions[qId] = true;
+                const isCorrect = val === q.answer;
+                const chosenBtn = document.getElementById(`opt-${qId}-${val}`);
+                const correctBtn = document.getElementById(`opt-${qId}-${q.answer}`);
+                const expBox = document.getElementById(`instant-exp-${qId}`);
+
+                if (isCorrect) {
+                    chosenBtn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+                    expBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200';
+                    expBox.innerHTML = `✅ إجابة صحيحة! ${q.exp}`;
+                } else {
+                    chosenBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                    correctBtn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+                    expBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold leading-relaxed bg-rose-50 text-rose-800 border border-rose-200';
+                    expBox.innerHTML = `❌ إجابة غير صحيحة. ${q.exp}`;
+                }
+                expBox.classList.remove('hidden');
+                document.querySelectorAll(`.opt-btn-${qId}`).forEach(btn => btn.disabled = true);
+            } else {
+                document.getElementById(`opt-${qId}-${val}`).classList.add('border-indigo-600', 'bg-indigo-50');
+            }
+        }
+
+        function answerEssay(qId, text) {
+            if (text.trim().length > 0) userAnswers[qId] = text.trim();
+            else delete userAnswers[qId];
+            updateExamProgress();
+        }
+
+        function evaluateEssay(qId) {
+            const q = activeQuestions.find(x => x.id === qId);
+            const ansText = (document.getElementById(`essay-input-${qId}`).value || '').toLowerCase();
+            let matched = 0;
+            q.keywords.forEach(kw => { if (ansText.includes(kw.toLowerCase())) matched++; });
+            const scorePct = q.keywords.length > 0 ? Math.min(100, Math.round((matched / Math.min(2, q.keywords.length)) * 100)) : 0;
+
+            if (!essaySelfGrades[qId]) essaySelfGrades[qId] = scorePct >= 50 ? 'correct' : 'review';
+
+            const evalBox = document.getElementById(`essay-eval-${qId}`);
+            evalBox.classList.remove('hidden');
+            evalBox.innerHTML = `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-xs font-extrabold text-slate-700">تقييم مقترح بناءً على الكلمات المفتاحية:</span>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-full ${scorePct >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${scorePct}%</span>
+                    </div>
+                    <div class="text-xs sm:text-sm bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-950 leading-relaxed">
+                        <div class="font-extrabold mb-1">الإجابة النموذجية:</div>
+                        ${q.model}
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-slate-600">تقييمك الشخصي:</span>
+                        <button type="button" onclick="setEssaySelf('${qId}', 'correct')" id="self-ok-${qId}" class="text-xs font-bold px-3 py-1.5 rounded-lg border transition ${essaySelfGrades[qId] === 'correct' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}">إجابة صحيحة ✅</button>
+                        <button type="button" onclick="setEssaySelf('${qId}', 'review')" id="self-no-${qId}" class="text-xs font-bold px-3 py-1.5 rounded-lg border transition ${essaySelfGrades[qId] === 'review' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300'}">تحتاج مراجعة ❌</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setEssaySelf(qId, status) {
+            essaySelfGrades[qId] = status;
+            const okBtn = document.getElementById(`self-ok-${qId}`);
+            const noBtn = document.getElementById(`self-no-${qId}`);
+            if (okBtn && noBtn) {
+                okBtn.className = `text-xs font-bold px-3 py-1.5 rounded-lg border transition ${status === 'correct' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300'}`;
+                noBtn.className = `text-xs font-bold px-3 py-1.5 rounded-lg border transition ${status === 'review' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300'}`;
+            }
+        }
+
+        function submitExam() {
+            let correctCount = 0;
+            const wrongDetails = [];
+            const wrongIds = [];
+
+            activeQuestions.forEach(q => {
+                if (q.type === 'mcq' || q.type === 'tf') {
+                    const userVal = userAnswers[q.id];
+                    if (userVal === q.answer) {
+                        correctCount++;
+                    } else {
+                        wrongIds.push(q.id);
+                        const userLabel = userVal === undefined ? 'لم يتم الحل' : (q.type === 'mcq' ? q.options[userVal] : (userVal ? 'صح (True)' : 'خطأ (False)'));
+                        const correctLabel = q.type === 'mcq' ? q.options[q.answer] : (q.answer ? 'صح (True)' : 'خطأ (False)');
+                        wrongDetails.push({ q: q.q, userLabel, correctLabel, exp: q.exp });
+                    }
+                } else {
+                    const ansText = (userAnswers[q.id] || '').toLowerCase();
+                    let status = essaySelfGrades[q.id];
+                    if (!status) {
+                        let matched = 0;
+                        q.keywords.forEach(kw => { if (ansText.includes(kw.toLowerCase())) matched++; });
+                        status = (ansText.length > 0 && matched >= 1) ? 'correct' : 'review';
+                    }
+                    if (status === 'correct') {
+                        correctCount++;
+                    } else {
+                        wrongIds.push(q.id);
+                        wrongDetails.push({ q: q.q, userLabel: userAnswers[q.id] || 'لم يتم الحل', correctLabel: q.model, exp: q.exp || 'راجع الإجابة النموذجية والكلمات المفتاحية.' });
+                    }
+                }
+            });
+
+            const total = activeQuestions.length;
+            const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+            const grade = getGradeInfo(percent).label;
+            const dateStr = new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+            const existingName = savedResults[currentSubject.id]?.studentName || localStorage.getItem('mci_student_name') || '';
+
+            savedResults[currentSubject.id] = {
+                subjectId: currentSubject.id,
+                subjectName: currentSubject.name,
+                score: correctCount,
+                total,
+                percent,
+                grade,
+                date: dateStr,
+                wrongIds,
+                wrongDetails,
+                studentName: existingName
+            };
+            saveToStorage();
+            switchTab('result');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 9. RESULTS, CERTIFICATE & MODAL
+        // ============================================================
+        function renderResultView() {
+            const res = savedResults[currentSubject.id];
+            const noRes = document.getElementById('no-result-state');
+            const content = document.getElementById('result-content');
+            if (!res) {
+                noRes.classList.remove('hidden');
+                content.classList.add('hidden');
+                return;
+            }
+            noRes.classList.add('hidden');
+            content.classList.remove('hidden');
+
+            const name = res.studentName || localStorage.getItem('mci_student_name') || 'طالب MCI Academy';
+            document.getElementById('cert-student-name-input').value = res.studentName || localStorage.getItem('mci_student_name') || '';
+            document.getElementById('cert-display-name').textContent = name;
+            document.getElementById('cert-subject-name').textContent = currentSubject.name;
+            document.getElementById('cert-score').textContent = `${res.score} / ${res.total}`;
+            document.getElementById('cert-percent').textContent = `${res.percent}%`;
+            document.getElementById('cert-grade').textContent = res.grade;
+            document.getElementById('cert-date').textContent = res.date;
+
+            const retakeWrongBtn = document.getElementById('btn-retake-wrong');
+            const wrongList = document.getElementById('wrong-review-list');
+            if (!res.wrongDetails || res.wrongDetails.length === 0) {
+                retakeWrongBtn.disabled = true;
+                wrongList.innerHTML = `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center text-emerald-800 font-extrabold">🎉 ممتاز جداً! معندكش ولا سؤال غلط في الاختبار ده. استمر يا بطل!</div>`;
+            } else {
+                retakeWrongBtn.disabled = false;
+                wrongList.innerHTML = res.wrongDetails.map((item, i) => `
+                    <div class="bg-white border-r-4 border-r-rose-500 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2 shadow-sm">
+                        <div class="text-sm sm:text-base font-black text-slate-900">${i + 1}. ${item.q}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+                            <div class="bg-rose-50 text-rose-800 rounded-xl p-2.5">إجابتك: ${item.userLabel}</div>
+                            <div class="bg-emerald-50 text-emerald-800 rounded-xl p-2.5">الإجابة الصح: ${item.correctLabel}</div>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700 bg-slate-50 rounded-xl p-3 font-semibold leading-relaxed">
+                            <span class="text-indigo-700 font-extrabold">الشرح: </span>${item.exp}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function updateCertificateName(val) {
+            document.getElementById('cert-display-name').textContent = val.trim() || 'طالب MCI Academy';
+            localStorage.setItem('mci_student_name', val);
+            if (currentSubject && savedResults[currentSubject.id]) {
+                savedResults[currentSubject.id].studentName = val;
+                saveToStorage();
+            }
+        }
+
+        function openResultsModal() {
+            const list = document.getElementById('modal-results-list');
+            const keys = Object.keys(savedResults);
+            if (keys.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-slate-500 font-bold">لا توجد نتائج محفوظة حتى الآن. ابدأ بحل مادة الإنجليزي!</div>`;
+            } else {
+                list.innerHTML = keys.map(k => {
+                    const r = savedResults[k];
+                    const g = getGradeInfo(r.percent);
+                    return `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50/70">
+                            <div>
+                                <div class="font-black text-slate-900">${r.subjectName}</div>
+                                <div class="text-xs text-slate-500 font-semibold">${r.date}</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black px-3 py-1 rounded-full border ${g.cls}">${r.percent}% — ${r.grade}</span>
+                                <button onclick="closeResultsModal(); openSubject('${r.subjectId}'); switchTab('result');" class="text-xs font-bold bg-indigo-900 text-white px-3 py-1.5 rounded-lg">عرض الشهادة</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('results-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeResultsModal() { document.getElementById('results-modal').classList.add('hidden'); }
+        function clearAllResults() {
+            savedResults = {};
+            saveToStorage();
+            openResultsModal();
+            renderHome();
+            if (currentSubject) renderResultView();
+        }
+
+        window.onload = function () {
+            updateCountdown();
+            renderHome();
+        };
+    </script>
+</body>
+</html>
